@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+azure-cognitiveservices-speech
+openai
+pillow
+google-genai
+google-cloud-storage
+httpx
