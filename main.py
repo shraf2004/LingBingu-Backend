@@ -23,6 +23,8 @@ from google import genai
 from google.genai.types import Image as GenaiImage, GenerateVideosConfig
 from google.cloud import storage
 
+
+
 load_dotenv(override=True)
 
 log_dir = os.path.join(os.path.dirname(__file__), "logs")
@@ -71,13 +73,20 @@ if missing:
     raise RuntimeError("Missing in .env or environment: " + ", ".join(missing))
 
 app = FastAPI()
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://lingubingu-frontend.vercel.app",
+    ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
 
 speech_config = speechsdk.SpeechConfig(subscription=AZURE_SPEECH_KEY, region=AZURE_SPEECH_REGION)
 speech_config.speech_synthesis_voice_name = "en-US-AnaNeural"
